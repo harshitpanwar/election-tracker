@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node src/app.js)",
+      "Bash(npm run *)",
+      "Bash(Remove-Item -Recurse -Force node_modules, package-lock.json -ErrorAction SilentlyContinue)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s http://localhost:5000/api/states)",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); j.forEach\\(s=>console.log\\(s.stateName, '- parties:', s.parties.length, '- total seats:', s.totalConstituencies\\)\\)\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -L -o public/india-states.geojson \"https://raw.githubusercontent.com/geohacker/india/master/state/india_telengana.geojson\")",
+      "Bash(curl -s -o /tmp/test_india.json \"https://raw.githubusercontent.com/AnmolJain14/india-states-svg/main/india.json\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s -L \"https://raw.githubusercontent.com/deldersveld/topojson/master/countries/india/india-states.json\" -o /tmp/india_topo.json)"
+    ]
+  }
+}
